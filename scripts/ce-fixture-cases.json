@@ -1,0 +1,387 @@
+{
+  "logoSha256": "a80c573eb58a587dfc3c3889b77c9d2fa2ddbb94e3987652bb7726ae05ab5b55",
+  "cases": [
+    {
+      "name": "submit_once",
+      "action": "generate_model",
+      "input": {
+        "mode": "prompt",
+        "input": "A wooden chair"
+      },
+      "route": "/tripo/generations",
+      "request": {
+        "action": "generate",
+        "async": true,
+        "model": "v3.1-20260211",
+        "texture": "standard",
+        "prompt": "A wooden chair"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "c823e997-ace8-422a-a59a-7480aace2d56"
+        }
+      },
+      "expected": {
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "status": "submitted"
+      },
+      "error": null
+    },
+    {
+      "name": "pending_original",
+      "action": "get_task",
+      "input": {
+        "lookupType": "id",
+        "reference": "c823e997-ace8-422a-a59a-7480aace2d56"
+      },
+      "route": "/tripo/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "c823e997-ace8-422a-a59a-7480aace2d56"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "c823e997-ace8-422a-a59a-7480aace2d56",
+          "trace_id": "fixture-original-trace",
+          "type": "generations"
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "reference": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "trace_id": "fixture-original-trace",
+        "model_url": "",
+        "preview_url": "",
+        "format": "",
+        "error_code": "",
+        "assets": [],
+        "rig_checks": []
+      },
+      "error": null
+    },
+    {
+      "name": "succeeded_original",
+      "action": "get_task",
+      "input": {
+        "lookupType": "id",
+        "reference": "c823e997-ace8-422a-a59a-7480aace2d56"
+      },
+      "route": "/tripo/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "c823e997-ace8-422a-a59a-7480aace2d56"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "c823e997-ace8-422a-a59a-7480aace2d56",
+          "trace_id": "fixture-original-trace",
+          "type": "generations",
+          "finished_at": 1700000000,
+          "response": {
+            "success": true,
+            "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+            "trace_id": "fixture-original-trace",
+            "data": [
+              {
+                "id": "1322d194-6773-4f85-80e9-243a00cb1d5e",
+                "format": "GLB",
+                "model_url": "https://example.test/model.glb",
+                "image_url": "https://example.test/preview.png"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "status": "completed",
+        "reference": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "trace_id": "fixture-original-trace",
+        "model_url": "https://example.test/model.glb",
+        "preview_url": "https://example.test/preview.png",
+        "format": "GLB",
+        "error_code": "",
+        "assets": [
+          {
+            "id": "1322d194-6773-4f85-80e9-243a00cb1d5e",
+            "format": "GLB",
+            "model_url": "https://example.test/model.glb",
+            "image_url": "https://example.test/preview.png"
+          }
+        ],
+        "rig_checks": []
+      },
+      "error": null
+    },
+    {
+      "name": "submit_image",
+      "action": "generate_model",
+      "input": {
+        "mode": "image",
+        "input": "https://example.test/front.png",
+        "model": "P1-20260311",
+        "texture": "none"
+      },
+      "route": "/tripo/generations",
+      "request": {
+        "action": "generate",
+        "async": true,
+        "model": "P1-20260311",
+        "texture": "none",
+        "image_url": "https://example.test/front.png"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "c823e997-ace8-422a-a59a-7480aace2d56"
+        }
+      },
+      "expected": {
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "status": "submitted"
+      },
+      "error": null
+    },
+    {
+      "name": "submit_views",
+      "action": "generate_model",
+      "input": {
+        "mode": "views",
+        "input": "[\"https://example.test/front.png\",null,\"https://example.test/back.jpg\"]"
+      },
+      "route": "/tripo/generations",
+      "request": {
+        "action": "generate",
+        "async": true,
+        "model": "v3.1-20260211",
+        "texture": "standard",
+        "image_urls": [
+          "https://example.test/front.png",
+          null,
+          "https://example.test/back.jpg"
+        ]
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "task_id": "c823e997-ace8-422a-a59a-7480aace2d56"
+        }
+      },
+      "expected": {
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "status": "submitted"
+      },
+      "error": null
+    },
+    {
+      "name": "trace_rig_check",
+      "action": "get_task",
+      "input": {
+        "lookupType": "trace_id",
+        "reference": "trace-rig"
+      },
+      "route": "/tripo/tasks",
+      "request": {
+        "action": "retrieve",
+        "trace_id": "trace-rig"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "3846bbe5-685f-401b-8de6-e99cc73e235a",
+          "trace_id": "trace-rig",
+          "type": "animations",
+          "finished_at": 1,
+          "response": {
+            "success": true,
+            "task_id": "3846bbe5-685f-401b-8de6-e99cc73e235a",
+            "trace_id": "trace-rig",
+            "data": [
+              {
+                "id": "1322d194-6773-4f85-80e9-243a00cb1d5e",
+                "riggable": true,
+                "rig_type": "humanoid"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "status": "completed",
+        "reference": "trace-rig",
+        "task_id": "3846bbe5-685f-401b-8de6-e99cc73e235a",
+        "trace_id": "trace-rig",
+        "model_url": "",
+        "preview_url": "",
+        "format": "",
+        "error_code": "",
+        "assets": [],
+        "rig_checks": [
+          {
+            "id": "1322d194-6773-4f85-80e9-243a00cb1d5e",
+            "riggable": true,
+            "rig_type": "humanoid"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "failed_task",
+      "action": "get_task",
+      "input": {
+        "lookupType": "id",
+        "reference": "19e6de5a-351d-4cce-b9f7-bd4b8fa8a8aa"
+      },
+      "route": "/tripo/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "19e6de5a-351d-4cce-b9f7-bd4b8fa8a8aa"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "19e6de5a-351d-4cce-b9f7-bd4b8fa8a8aa",
+          "trace_id": "trace-failed",
+          "type": "generations",
+          "finished_at": 1,
+          "response": {
+            "success": false,
+            "task_id": "19e6de5a-351d-4cce-b9f7-bd4b8fa8a8aa",
+            "trace_id": "trace-failed",
+            "error": {
+              "code": "content_rejected",
+              "message": "private detail"
+            }
+          }
+        }
+      },
+      "expected": {
+        "status": "failed",
+        "reference": "19e6de5a-351d-4cce-b9f7-bd4b8fa8a8aa",
+        "task_id": "19e6de5a-351d-4cce-b9f7-bd4b8fa8a8aa",
+        "trace_id": "trace-failed",
+        "model_url": "",
+        "preview_url": "",
+        "format": "",
+        "error_code": "content_rejected",
+        "assets": [],
+        "rig_checks": []
+      },
+      "error": null
+    },
+    {
+      "name": "unresolved_task",
+      "action": "get_task",
+      "input": {
+        "lookupType": "id",
+        "reference": "c103e045-e392-405e-8ae4-f1a4c18dc4ae"
+      },
+      "route": "/tripo/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "c103e045-e392-405e-8ae4-f1a4c18dc4ae"
+      },
+      "response": {
+        "status": 200,
+        "body": {}
+      },
+      "expected": {
+        "status": "unresolved",
+        "reference": "c103e045-e392-405e-8ae4-f1a4c18dc4ae",
+        "task_id": "",
+        "trace_id": "",
+        "model_url": "",
+        "preview_url": "",
+        "format": "",
+        "error_code": "",
+        "assets": [],
+        "rig_checks": []
+      },
+      "error": null
+    },
+    {
+      "name": "mismatched_task",
+      "action": "get_task",
+      "input": {
+        "lookupType": "id",
+        "reference": "3846bbe5-685f-401b-8de6-e99cc73e235a"
+      },
+      "route": "/tripo/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "3846bbe5-685f-401b-8de6-e99cc73e235a"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "c823e997-ace8-422a-a59a-7480aace2d56",
+          "trace_id": "fixture-original-trace",
+          "type": "generations"
+        }
+      },
+      "expected": null,
+      "error": "did not match"
+    },
+    {
+      "name": "invalid_image",
+      "action": "generate_model",
+      "input": {
+        "mode": "image",
+        "input": "http://example.test/a.png"
+      },
+      "route": "/tripo/generations",
+      "request": null,
+      "response": {
+        "status": 200,
+        "body": null
+      },
+      "expected": null,
+      "error": "valid HTTPS"
+    },
+    {
+      "name": "invalid_views",
+      "action": "generate_model",
+      "input": {
+        "mode": "views",
+        "input": "[null,\"https://example.test/back.png\"]"
+      },
+      "route": "/tripo/generations",
+      "request": null,
+      "response": {
+        "status": 200,
+        "body": null
+      },
+      "expected": null,
+      "error": "front image"
+    },
+    {
+      "name": "rate_limit_once",
+      "action": "generate_model",
+      "input": {
+        "mode": "prompt",
+        "input": "A red chair"
+      },
+      "route": "/tripo/generations",
+      "request": {
+        "action": "generate",
+        "async": true,
+        "model": "v3.1-20260211",
+        "texture": "standard",
+        "prompt": "A red chair"
+      },
+      "response": {
+        "status": 429,
+        "body": {
+          "error": "private upstream detail"
+        }
+      },
+      "expected": null,
+      "error": "HTTP 429"
+    }
+  ]
+}
