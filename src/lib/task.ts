@@ -54,7 +54,10 @@ export async function getExistingTask(token: string, kind: string, rawReference:
   result.task_id = id;
   result.trace_id = trace;
   const response = record(envelope.response);
-  if (!Object.keys(response).length || envelope.finished_at === null) return result;
+  if (!Object.keys(response).length || envelope.finished_at === null || envelope.finished_at === undefined) return result;
+  if (typeof envelope.finished_at !== 'number' || !Number.isFinite(envelope.finished_at) || envelope.finished_at < 0) {
+    throw new Error('The task returned an invalid completion time.');
+  }
   if (typeof response.success !== 'boolean' || taskReference(response.task_id, 'id') !== id || response.trace_id !== trace) {
     throw new Error('The terminal result did not match the requested original task.');
   }
