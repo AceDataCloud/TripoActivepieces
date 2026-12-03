@@ -35,7 +35,7 @@
             "pieceName": "@acedatacloud/piece-tripo",
             "actionName": "generate_model",
             "sampleData": {},
-            "pieceVersion": "0.1.0",
+            "pieceVersion": "0.1.1",
             "propertySettings": {
               "mode": {
                 "type": "MANUAL"
@@ -67,7 +67,7 @@
               "pieceName": "@acedatacloud/piece-tripo",
               "actionName": "get_task",
               "sampleData": {},
-              "pieceVersion": "0.1.0",
+              "pieceVersion": "0.1.1",
               "propertySettings": {
                 "lookupType": {
                   "type": "MANUAL"

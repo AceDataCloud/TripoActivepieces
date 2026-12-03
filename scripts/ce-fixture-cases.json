@@ -118,6 +118,53 @@
       "error": null
     },
     {
+      "name": "preview_without_finished_at",
+      "action": "get_task",
+      "input": {
+        "lookupType": "id",
+        "reference": "c823e997-ace8-422a-a59a-7480aace2d56"
+      },
+      "route": "/tripo/tasks",
+      "request": {
+        "action": "retrieve",
+        "id": "c823e997-ace8-422a-a59a-7480aace2d56"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "c823e997-ace8-422a-a59a-7480aace2d56",
+          "trace_id": "fixture-original-trace",
+          "type": "generations",
+          "response": {
+            "success": true,
+            "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+            "trace_id": "fixture-original-trace",
+            "data": [
+              {
+                "id": "1322d194-6773-4f85-80e9-243a00cb1d5e",
+                "format": "GLB",
+                "model_url": "https://example.test/model.glb",
+                "image_url": "https://example.test/preview.png"
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "reference": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "task_id": "c823e997-ace8-422a-a59a-7480aace2d56",
+        "trace_id": "fixture-original-trace",
+        "model_url": "",
+        "preview_url": "",
+        "format": "",
+        "error_code": "",
+        "assets": [],
+        "rig_checks": []
+      },
+      "error": null
+    },
+    {
       "name": "submit_image",
       "action": "generate_model",
       "input": {

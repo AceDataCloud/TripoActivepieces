@@ -78,6 +78,21 @@ test('same task ID can move from pending to a completed model without submitting
   for (const call of send.mock.calls) assert.deepEqual(call.arguments[0].body, { action: 'retrieve', id: taskId });
 });
 
+test('a preview is pending until the original task has a finish timestamp', async (t) => {
+  const preview = terminal([asset]);
+  const responses = [task(preview), task(preview, { finished_at: null }), task(preview, { finished_at: 1700000000 })];
+  t.mock.method(transport, 'sendRequest', async () => ({ body: responses.shift() }));
+  const propsValue = { lookupType: 'id', reference: taskId };
+  for (let i = 0; i < 2; i++) {
+    const pending = await actions.get_task.run({ auth, propsValue });
+    assert.equal(pending.status, 'pending');
+    assert.equal(pending.model_url, '');
+  }
+  const completed = await actions.get_task.run({ auth, propsValue });
+  assert.equal(completed.status, 'completed');
+  assert.equal(completed.model_url, asset.model_url);
+});
+
 test('trace lookup returns rig-check results, explicit failures, and unresolved references', async (t) => {
   const rig = { id: assetId, riggable: true, rig_type: 'humanoid' };
   const responses = [task(terminal([rig]), { type: 'animations', finished_at: 1 }), task({ success: false, task_id: taskId, trace_id: traceId, error: { code: 'content_rejected', message: 'private upstream detail' } }, { finished_at: 1 }), {}];
@@ -95,14 +110,22 @@ test('trace lookup returns rig-check results, explicit failures, and unresolved 
 test('rejects mismatched tasks and invalid terminal output without leaking input or credentials', async (t) => {
   const responses = [
     { ...task(terminal([asset])), id: assetId },
-    task({ ...terminal([asset]), task_id: assetId }),
-    task(terminal([{ ...asset, model_url: 'http://example.test/model.glb' }])),
-    task(terminal([{ ...asset, format: 'invalid' }])),
+    task({ ...terminal([asset]), task_id: assetId }, { finished_at: 1 }),
+    task(terminal([{ ...asset, model_url: 'http://example.test/model.glb' }]), { finished_at: 1 }),
+    task(terminal([{ ...asset, format: 'invalid' }]), { finished_at: 1 }),
   ];
   const send = t.mock.method(transport, 'sendRequest', async () => ({ body: responses.shift() }));
   for (let i = 0; i < 4; i++) await assert.rejects(actions.get_task.run({ auth, propsValue: { lookupType: 'id', reference: taskId } }));
   await assert.rejects(actions.get_task.run({ auth, propsValue: { lookupType: 'id', reference: 'not-a-uuid' } }), /UUID/);
   assert.equal(send.mock.callCount(), 4);
+});
+
+test('rejects invalid completion timestamps instead of returning a model', async (t) => {
+  const responses = [task(terminal([asset]), { finished_at: 'later' }), task(terminal([asset]), { finished_at: -1 })];
+  t.mock.method(transport, 'sendRequest', async () => ({ body: responses.shift() }));
+  const propsValue = { lookupType: 'id', reference: taskId };
+  await assert.rejects(actions.get_task.run({ auth, propsValue }), /completion time/);
+  await assert.rejects(actions.get_task.run({ auth, propsValue }), /completion time/);
 });
 
 test('a rejected or ambiguous generation never retries', async (t) => {
